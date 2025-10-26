@@ -1,0 +1,25 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+dist-electron/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Database (keep local only)
+*.db
+*.sqlite
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
