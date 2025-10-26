@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEVO Study Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h1>📚 AEVO</h1>
+      <nav>
+        <button class="nav-btn active" data-page="dashboard">Übersicht</button>
+        <button class="nav-btn" data-page="flashcards">🃏 Karteikarten</button>
+        <button class="nav-btn" data-page="mc">📝 MC-Fragen</button>
+        <button class="nav-btn" data-page="oral">🎤 Mündlich</button>
+        <button class="nav-btn" data-page="history">📜 Verlauf</button>
+      </nav>
+    </div>
+
+    <div class="main-content">
+      <!-- Dashboard Page -->
+      <div class="page active" id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="countdown">
+          <div id="timer">00 Tage, 00 Std., 00 Min., 00 Sek.</div>
+        </div>
+        <p style="text-align: center; color: #666;">Bis zur Prüfung</p>
+      </div>
+
+      <!-- Placeholder Pages -->
+      <div class="page" id="flashcards">
+        <h2>🃏 Karteikarten Loggen</h2>
+        <p>Karteikarten-Funktionalität kommt in Phase 3...</p>
+      </div>
+
+      <div class="page" id="mc">
+        <h2>📝 MC-Fragen Loggen</h2>
+        <p>MC-Funktionalität kommt in Phase 3...</p>
+      </div>
+
+      <div class="page" id="oral">
+        <h2>🎤 Mündliche Prüfung</h2>
+        <p>Mündliche Prüfungs-Funktionalität kommt in Phase 3...</p>
+      </div>
+
+      <div class="page" id="history">
+        <h2>📜 Verlauf</h2>
+        <p>Verlauf-Funktionalität kommt in Phase 3...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
