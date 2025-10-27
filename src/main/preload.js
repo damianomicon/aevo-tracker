@@ -1,16 +1,19 @@
 // ============================================
 // AEVO Tracker - Preload Script
 // ============================================
-// Purpose: Secure bridge between main process and renderer
-// Modularity: Defines exactly what renderer.js is allowed to call
-
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
   invoke: (channel, data) => {
     const allowedChannels = [
-      'db:logSession',
-      'db:getStats',
+      'db:logFlashcards',
+      'db:getFlashcardStats',
+      'db:logMC',
+      'db:getMCStats',
+      'db:logOral',
+      'db:getOralStats',
+      'db:getDashboardStats',
+      'db:getHistory'
     ];
 
     if (allowedChannels.includes(channel)) {

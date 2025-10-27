@@ -1,25 +1,18 @@
 // ============================================
 // AEVO Tracker - Database Initialization (SQLite3)
 // ============================================
-// Purpose: Initialize database, ensure schema, and connect safely
-// Modularity: Used by queries.js and app-wide data modules
 
 const path = require('path');
 const fs = require('fs');
 const sqlite3 = require('sqlite3').verbose();
-const { DB_PATH } = require('../utils/constants');
 
-// ===============================
-// 1. Ensure data directory exists
-// ===============================
+// Ensure data directory exists
 const dataDir = path.join(__dirname, '../../data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir);
 }
 
-// ===============================
-// 2. Initialize database connection
-// ===============================
+// Initialize database connection
 const dbFile = path.join(dataDir, 'aevo.db');
 const db = new sqlite3.Database(dbFile, (err) => {
   if (err) {
@@ -30,40 +23,83 @@ const db = new sqlite3.Database(dbFile, (err) => {
 });
 
 // ===============================
-// 3. Define schema (run once)
+// UPDATED SCHEMA - Full Feature Set
 // ===============================
 db.serialize(() => {
+  // 1. Flashcard master list (all cards created)
   db.run(`
-    CREATE TABLE IF NOT EXISTS sessions (
+    CREATE TABLE IF NOT EXISTS flashcards (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      type TEXT NOT NULL,           -- flashcards, mc, oral, etc.
-      duration INTEGER DEFAULT 0,   -- minutes
-      timestamp TEXT NOT NULL       -- ISO date string
+      created_date TEXT NOT NULL,
+      content TEXT DEFAULT ''
     )
   `);
 
+  // 2. Flashcard review logs (each review = 1 row)
   db.run(`
-    CREATE TABLE IF NOT EXISTS streaks (
+    CREATE TABLE IF NOT EXISTS flashcard_reviews (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      date TEXT UNIQUE,
-      total_minutes INTEGER DEFAULT 0
+      card_id INTEGER NOT NULL,
+      review_date TEXT NOT NULL,
+      is_correct INTEGER NOT NULL,
+      FOREIGN KEY (card_id) REFERENCES flashcards(id)
     )
   `);
 
+  // 2b. Flashcard session logs (track each practice session)
   db.run(`
-    CREATE TABLE IF NOT EXISTS stats (
+    CREATE TABLE IF NOT EXISTS flashcard_sessions (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      total_hours REAL DEFAULT 0,
-      flashcard_sessions INTEGER DEFAULT 0,
-      mc_sessions INTEGER DEFAULT 0,
-      oral_sessions INTEGER DEFAULT 0
+      session_date TEXT NOT NULL,
+      cards_reviewed INTEGER DEFAULT 0,
+      cards_correct INTEGER DEFAULT 0,
+      cards_incorrect INTEGER DEFAULT 0
     )
   `);
+
+  // 3. MC question sessions by Handlungsfeld
+  db.run(`
+    CREATE TABLE IF NOT EXISTS mc_sessions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_date TEXT NOT NULL,
+      hf1_correct INTEGER DEFAULT 0,
+      hf1_incorrect INTEGER DEFAULT 0,
+      hf2_correct INTEGER DEFAULT 0,
+      hf2_incorrect INTEGER DEFAULT 0,
+      hf3_correct INTEGER DEFAULT 0,
+      hf3_incorrect INTEGER DEFAULT 0,
+      hf4_correct INTEGER DEFAULT 0,
+      hf4_incorrect INTEGER DEFAULT 0
+    )
+  `);
+
+  // 4. Oral exam practice sessions
+  db.run(`
+    CREATE TABLE IF NOT EXISTS oral_sessions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_date TEXT NOT NULL,
+      type TEXT NOT NULL,
+      duration_minutes INTEGER NOT NULL,
+      questions_answered INTEGER DEFAULT 0,
+      questions_correct INTEGER DEFAULT 0,
+      questions_incorrect INTEGER DEFAULT 0,
+      self_rating INTEGER DEFAULT NULL
+    )
+  `);
+
+  // 5. Study streak tracker (daily activity log)
+  db.run(`
+    CREATE TABLE IF NOT EXISTS daily_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      log_date TEXT NOT NULL UNIQUE,
+      has_activity INTEGER DEFAULT 1
+    )
+  `);
+
+  console.log('✅ Database schema initialized');
 });
 
-// ===============================
-// 4. Graceful Close (optional)
-// ===============================
+// Graceful close
 process.on('exit', () => {
   db.close((err) => {
     if (err) {
@@ -74,7 +110,4 @@ process.on('exit', () => {
   });
 });
 
-// ===============================
-// 5. Export database instance
-// ===============================
 module.exports = db;

@@ -3,88 +3,351 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AEVO Study Tracker</title>
+  <title>AEVO Tracker</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <!-- Sidebar Navigation -->
-    <div class="sidebar">
-      <h1>📚 AEVO</h1>
-      <nav>
-        <button class="nav-btn active" data-page="dashboard">Übersicht</button>
-        <button class="nav-btn" data-page="flashcards">🃏 Karteikarten</button>
-        <button class="nav-btn" data-page="mc">📝 MC-Fragen</button>
-        <button class="nav-btn" data-page="oral">🎤 Mündlich</button>
-        <button class="nav-btn" data-page="history">📜 Verlauf</button>
-      </nav>
-    </div>
+  <!-- ============================================ -->
+  <!-- NAVIGATION -->
+  <!-- ============================================ -->
+  <nav class="sidebar">
+    <div class="logo">📚 AEVO Tracker</div>
+    <ul class="nav-menu">
+      <li><a href="#" data-page="dashboard" class="nav-link active">📊 Dashboard</a></li>
+      <li><a href="#" data-page="flashcards" class="nav-link">🃏 Karteikarten</a></li>
+      <li><a href="#" data-page="mc" class="nav-link">📝 MC-Fragen</a></li>
+      <li><a href="#" data-page="oral" class="nav-link">🎤 Mündliche Prüfung</a></li>
+      <li><a href="#" data-page="history" class="nav-link">📜 Verlauf</a></li>
+    </ul>
+  </nav>
 
-    <!-- Main Content Area -->
-    <div class="main-content">
-      <!-- Dashboard Page -->
-      <div class="page active" id="dashboard">
-        <h2>Dashboard</h2>
-        <div class="dashboard-hero">
-  <canvas id="hero-bg"></canvas>
-  <div class="countdown-timer">
-    <span id="days" class="cd-unit"></span>
-    <span class="cd-label">Tage</span>
-    <span id="hours" class="cd-unit"></span>
-    <span class="cd-label">Std.</span>
-    <span id="minutes" class="cd-unit"></span>
-    <span class="cd-label">Min.</span>
-    <span id="seconds" class="cd-unit"></span>
-    <span class="cd-label">Sek.</span>
-  </div>
-</div>
-        <p style="text-align: center; color: #666;">Bis zur Prüfung</p>
+  <!-- ============================================ -->
+  <!-- MAIN CONTENT AREA -->
+  <!-- ============================================ -->
+  <main class="content">
+    
+    <!-- ========== PAGE 1: DASHBOARD ========== -->
+    <section id="page-dashboard" class="page active">
+      <h1>Dashboard</h1>
 
-        <!-- Stats Summary (we'll populate this later) -->
-        <div class="stats-summary">
-          <h3>Schnellübersicht</h3>
-          <p>Gesamte Sessions: <span id="total-sessions">0</span></p>
-          <p>Gesamtminuten: <span id="total-minutes">0</span> min</p>
+      <!-- Countdown Timer Hero -->
+      <div class="dashboard-hero">
+        <canvas id="hero-bg" width="1200" height="250"></canvas>
+        <div class="countdown-timer">
+          <span class="cd-unit" id="days">00</span>
+          <span class="cd-label">Tage</span>
+          <span class="cd-unit" id="hours">00</span>
+          <span class="cd-label">Std.</span>
+          <span class="cd-unit" id="minutes">00</span>
+          <span class="cd-label">Min.</span>
+          <span class="cd-unit" id="seconds">00</span>
+          <span class="cd-label">Sek.</span>
         </div>
       </div>
 
-      <!-- Flashcards Page -->
-      <div class="page" id="flashcards">
-        <h2>🃏 Karteikarten Loggen</h2>
-        <button class="log-btn" data-type="flashcards">Session loggen</button>
+      <!-- Accordion Sections -->
+      <div class="accordion-container">
+        
+        <!-- Section A: Karteikarten -->
+        <div class="accordion-item">
+          <button class="accordion-header">
+            🃏 Karteikarten
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-label">Erstellte Karten gesamt</div>
+                <div class="stat-value" id="stat-cards-total">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Anzahl Reviews kumulativ</div>
+                <div class="stat-value" id="stat-reviews-total">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Retention-Rate</div>
+                <div class="stat-value" id="stat-retention-rate">—</div>
+              </div>
+            </div>
+            <div class="stat-detail">
+              <strong>Top 5 schwerste Karten:</strong>
+              <ul id="stat-hardest-cards">
+                <li>—</li>
+              </ul>
+            </div>
+            <div class="stat-detail">
+              <strong>Heute fällig:</strong>
+              <span id="stat-cards-due">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B: MC-Fragen -->
+        <div class="accordion-item">
+          <button class="accordion-header">
+            📝 MC-Fragen
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-label">Beantwortete MC-Fragen</div>
+                <div class="stat-value" id="stat-mc-total">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Richtig</div>
+                <div class="stat-value" id="stat-mc-correct">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Falsch</div>
+                <div class="stat-value" id="stat-mc-incorrect">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Genauigkeit</div>
+                <div class="stat-value" id="stat-mc-accuracy">—</div>
+              </div>
+            </div>
+            <div class="stat-detail">
+              <strong>Handlungsfeld-Fokus:</strong>
+              <div id="stat-hf-focus">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section C: Mündliche Prüfung -->
+        <div class="accordion-item">
+          <button class="accordion-header">
+            🎤 Mündliche Prüfung
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-label">Simulationen gesamt</div>
+                <div class="stat-value" id="stat-oral-presentations">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Fachgespräche gesamt</div>
+                <div class="stat-value" id="stat-oral-fachgespraeche">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Fragen beantwortet</div>
+                <div class="stat-value" id="stat-oral-questions">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Readiness-Score</div>
+                <div class="stat-value" id="stat-oral-readiness">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
-      <!-- MC Page -->
-      <div class="page" id="mc">
-        <h2>📝 MC-Fragen Loggen</h2>
-        <button class="log-btn" data-type="mc">Session loggen</button>
+      <!-- Bottom Fixed Section -->
+      <div class="bottom-stats">
+        <div class="bottom-stat-item">
+          <strong>Gesamte Studienzeit:</strong>
+          <span id="stat-total-hours">0.0 / 100.0 Stunden</span>
+        </div>
+        <div class="bottom-stat-item">
+          <strong>Study Streak:</strong>
+          <span id="stat-streak">0 Tage</span>
+        </div>
+        <div class="bottom-stat-item">
+          <strong>Heute geloggt:</strong>
+          <span id="stat-today-logged">❌</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 2: KARTEIKARTEN LOG ========== -->
+    <section id="page-flashcards" class="page">
+      <h1>🃏 Karteikarten Loggen</h1>
+      
+      <form id="form-flashcards" class="log-form">
+        <div class="form-group">
+          <label for="fc-date">Datum:</label>
+          <input type="date" id="fc-date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fc-created">Karten erstellt:</label>
+          <input type="number" id="fc-created" min="0" max="999" step="1" value="0">
+
+        </div>
+
+        <div class="form-group">
+          <label for="fc-correct">Richtig überprüfte Karten (IDs):</label>
+          <input type="text" id="fc-correct" placeholder="z.B. 1, 3, 5, 7">
+          <small class="form-hint">Komma-getrennte Karten-IDs</small>
+        </div>
+
+        <div class="form-group">
+          <label for="fc-incorrect">Falsch überprüfte Karten (IDs):</label>
+          <input type="text" id="fc-incorrect" placeholder="z.B. 2, 4, 6">
+          <small class="form-hint">Komma-getrennte Karten-IDs</small>
+        </div>
+
+        <div class="form-error" id="fc-error"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="fc-reset">Reset</button>
+          <button type="submit" class="btn btn-primary">Session Loggen</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== PAGE 3: MC LOG ========== -->
+    <section id="page-mc" class="page">
+      <h1>📝 MC-Fragen Loggen</h1>
+      
+      <form id="form-mc" class="log-form">
+        <div class="form-group">
+          <label for="mc-date">Datum:</label>
+          <input type="date" id="mc-date" required>
+        </div>
+
+        <div class="hf-grid">
+          <div class="hf-row">
+            <label>Handlungsfeld 1:</label>
+            <div class="hf-inputs">
+              <input type="number" id="mc-hf1-correct" min="0" step="1" placeholder="Richtig" value="0">
+
+              <input type="number" id="mc-hf1-incorrect" min="0" step="1" placeholder="Falsch" value="0">
+
+            </div>
+          </div>
+
+          <div class="hf-row">
+            <label>Handlungsfeld 2:</label>
+            <div class="hf-inputs">
+              <input type="number" id="mc-hf2-correct" min="0" step="1" placeholder="Richtig" value="0">
+
+              <input type="number" id="mc-hf2-incorrect" min="0" step="1" placeholder="Falsch" value="0">
+
+            </div>
+          </div>
+
+          <div class="hf-row">
+            <label>Handlungsfeld 3:</label>
+            <div class="hf-inputs">
+              <input type="number" id="mc-hf3-correct" min="0" step="1" placeholder="Richtig" value="0">
+
+              <input type="number" id="mc-hf3-incorrect" min="0" step="1" placeholder="Falsch" value="0">
+
+            </div>
+          </div>
+
+          <div class="hf-row">
+            <label>Handlungsfeld 4:</label>
+            <div class="hf-inputs">
+              <input type="number" id="mc-hf4-correct" min="0" step="1" placeholder="Richtig" value="0">
+
+              <input type="number" id="mc-hf4-incorrect" min="0" step="1" placeholder="Falsch" value="0">
+
+            </div>
+          </div>
+        </div>
+
+        <div class="live-summary">
+          <strong>Gesamt:</strong> <span id="mc-live-total">0</span> Fragen | 
+          <strong>Genauigkeit:</strong> <span id="mc-live-accuracy">0%</span>
+        </div>
+
+        <div class="form-error" id="mc-error"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="mc-reset">Reset</button>
+          <button type="submit" class="btn btn-primary">Session Loggen</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== PAGE 4: MÜNDLICHE PRÜFUNG LOG ========== -->
+    <section id="page-oral" class="page">
+      <h1>🎤 Mündliche Prüfung Loggen</h1>
+      
+      <form id="form-oral" class="log-form">
+        <div class="form-group">
+          <label for="oral-date">Datum:</label>
+          <input type="date" id="oral-date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="oral-type">Typ:</label>
+          <select id="oral-type" required>
+            <option value="">— Auswählen —</option>
+            <option value="presentation">Präsentation</option>
+            <option value="fachgespraech">Fachgespräch</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="oral-duration">Minuten:</label>
+          <input type="number" id="oral-duration" min="1" step="1" required>
+        </div>
+
+        <!-- Conditional fields (shown based on type) -->
+        <div id="oral-presentation-fields" class="conditional-fields" style="display: none;">
+          <div class="form-group">
+            <label for="oral-rating">Selbstbewertung (1-10):</label>
+            <input type="number" id="oral-rating" min="1" max="10" step="1">
+          </div>
+        </div>
+
+        <div id="oral-fachgespraech-fields" class="conditional-fields" style="display: none;">
+          <div class="form-group">
+            <label for="oral-questions">Anzahl Fragen beantwortet:</label>
+            <input type="number" id="oral-questions" min="0" step="1">
+          </div>
+          <div class="form-group">
+            <label for="oral-correct">Davon richtig:</label>
+            <input type="number" id="oral-correct" min="0" step="1">
+          </div>
+          <div class="form-group">
+            <label for="oral-incorrect">Davon falsch:</label>
+            <input type="number" id="oral-incorrect" min="0" step="1">
+          </div>
+        </div>
+
+        <div class="form-error" id="oral-error"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="oral-reset">Reset</button>
+          <button type="submit" class="btn btn-primary">Session Loggen</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== PAGE 5: HISTORY ========== -->
+    <section id="page-history" class="page">
+      <h1>📜 Verlauf</h1>
+
+      <div class="history-filters">
+        <button class="filter-btn active" data-filter="all">Alle</button>
+        <button class="filter-btn" data-filter="Karteikarten">Karteikarten</button>
+        <button class="filter-btn" data-filter="MC-Fragen">MC-Fragen</button>
+        <button class="filter-btn" data-filter="Mündliche Prüfung">Mündliche Prüfung</button>
       </div>
 
-      <!-- Oral Page -->
-      <div class="page" id="oral">
-        <h2>🎤 Mündliche Prüfung Loggen</h2>
-        <button class="log-btn" data-type="oral">Session loggen</button>
-      </div>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Typ</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="history-tbody">
+          <tr>
+            <td colspan="3" class="empty-state">Noch keine Sessions geloggt</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-      <!-- History Page -->
-      <div class="page" id="history">
-        <h2>📜 Verlauf</h2>
-        <p>Verlauf-Funktionalität kommt in Phase 5...</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Session Logging Modal (Popup) -->
-  <div class="modal" id="session-modal">
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <h3>Session loggen</h3>
-      <p id="modal-type">Karteikarten</p>
-      <label for="duration-input">Dauer (Minuten):</label>
-      <input type="number" id="duration-input" min="1" max="300" placeholder="z.B. 30" />
-      <button id="submit-session-btn">Speichern</button>
-    </div>
-  </div>
+  </main>
 
   <script src="renderer.js"></script>
 </body>
