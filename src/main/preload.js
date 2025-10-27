@@ -7,14 +7,10 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
-  // IPC calls that renderer.js can safely make
   invoke: (channel, data) => {
-    // Whitelist of allowed channels
     const allowedChannels = [
-      'db:init',
+      'db:logSession',
       'db:getStats',
-      'session:log',
-      'countdown:update',
     ];
 
     if (allowedChannels.includes(channel)) {
@@ -23,14 +19,5 @@ contextBridge.exposeInMainWorld('api', {
 
     console.error(`Channel '${channel}' not allowed`);
     return null;
-  },
-
-  // Listen to events from main process
-  on: (channel, callback) => {
-    const allowedChannels = ['countdown:tick'];
-
-    if (allowedChannels.includes(channel)) {
-      ipcRenderer.on(channel, (event, data) => callback(data));
-    }
   },
 });

@@ -8,6 +8,7 @@
 </head>
 <body>
   <div class="container">
+    <!-- Sidebar Navigation -->
     <div class="sidebar">
       <h1>📚 AEVO</h1>
       <nav>
@@ -19,36 +20,69 @@
       </nav>
     </div>
 
+    <!-- Main Content Area -->
     <div class="main-content">
       <!-- Dashboard Page -->
       <div class="page active" id="dashboard">
         <h2>Dashboard</h2>
-        <div class="countdown">
-          <div id="timer">00 Tage, 00 Std., 00 Min., 00 Sek.</div>
-        </div>
+        <div class="dashboard-hero">
+  <canvas id="hero-bg"></canvas>
+  <div class="countdown-timer">
+    <span id="days" class="cd-unit"></span>
+    <span class="cd-label">Tage</span>
+    <span id="hours" class="cd-unit"></span>
+    <span class="cd-label">Std.</span>
+    <span id="minutes" class="cd-unit"></span>
+    <span class="cd-label">Min.</span>
+    <span id="seconds" class="cd-unit"></span>
+    <span class="cd-label">Sek.</span>
+  </div>
+</div>
         <p style="text-align: center; color: #666;">Bis zur Prüfung</p>
+
+        <!-- Stats Summary (we'll populate this later) -->
+        <div class="stats-summary">
+          <h3>Schnellübersicht</h3>
+          <p>Gesamte Sessions: <span id="total-sessions">0</span></p>
+          <p>Gesamtminuten: <span id="total-minutes">0</span> min</p>
+        </div>
       </div>
 
-      <!-- Placeholder Pages -->
+      <!-- Flashcards Page -->
       <div class="page" id="flashcards">
         <h2>🃏 Karteikarten Loggen</h2>
-        <p>Karteikarten-Funktionalität kommt in Phase 3...</p>
+        <button class="log-btn" data-type="flashcards">Session loggen</button>
       </div>
 
+      <!-- MC Page -->
       <div class="page" id="mc">
         <h2>📝 MC-Fragen Loggen</h2>
-        <p>MC-Funktionalität kommt in Phase 3...</p>
+        <button class="log-btn" data-type="mc">Session loggen</button>
       </div>
 
+      <!-- Oral Page -->
       <div class="page" id="oral">
-        <h2>🎤 Mündliche Prüfung</h2>
-        <p>Mündliche Prüfungs-Funktionalität kommt in Phase 3...</p>
+        <h2>🎤 Mündliche Prüfung Loggen</h2>
+        <button class="log-btn" data-type="oral">Session loggen</button>
       </div>
 
+      <!-- History Page -->
       <div class="page" id="history">
         <h2>📜 Verlauf</h2>
-        <p>Verlauf-Funktionalität kommt in Phase 3...</p>
+        <p>Verlauf-Funktionalität kommt in Phase 5...</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Session Logging Modal (Popup) -->
+  <div class="modal" id="session-modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h3>Session loggen</h3>
+      <p id="modal-type">Karteikarten</p>
+      <label for="duration-input">Dauer (Minuten):</label>
+      <input type="number" id="duration-input" min="1" max="300" placeholder="z.B. 30" />
+      <button id="submit-session-btn">Speichern</button>
     </div>
   </div>
 
